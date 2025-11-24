@@ -8,11 +8,13 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
-model User{
-    id Int @id @default(autoincrement())
-    name String
-    contact String
-    email String @unique
-    password String
-  }
+
+model User {
+  id        Int     @id @default(autoincrement())
+  name      String
+  contact   String
+  email     String  @unique
+  password  String
+}
